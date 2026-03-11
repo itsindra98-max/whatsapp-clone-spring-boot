@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-container" id="login-page">
+    <div class="login-box">
+        <h2>WhatsApp Web</h2>
+        <div id="step-phone">
+            <input type="text" id="phone-input" placeholder="+91 Phone number" autocomplete="off">
+            <button id="next-btn">Next</button>
+        </div>
+        <div id="step-otp" class="hidden">
+            <p id="display-phone"></p>
+            <input type="text" id="otp-input" placeholder="- - - -" autocomplete="off" maxlength="4">
+            <button id="verify-btn">Verify</button>
+        </div>
+    </div>
+</div>
+
+<div class="app-container hidden" id="chat-page">
+
+    <div class="sidebar">
+        <header class="sidebar-header">
+            <h3 id="my-number-display">My Profile</h3>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+        </header>
+        <div class="contacts-list" id="contacts-list">
+        </div>
+    </div>
+
+    <div class="chat-area" id="chat-area">
+        <div class="no-chat-selected" id="no-chat-selected">
+            <h2>Select a contact to start messaging</h2>
+        </div>
+
+        <div class="chat-interface hidden" id="chat-interface">
+            <header class="chat-header">
+                <div class="avatar"></div>
+                <div class="contact-info">
+                    <h2 id="chat-user-title">Select Contact</h2>
+                    <p id="chat-user-status" class="hidden" style="color: #128C7E; font-size: 13px; font-style: italic; font-weight: 500;">typing...</p>
+                </div>
+            </header>
+            <main class="chat-messages" id="chat-box"></main>
+            <footer class="chat-input">
+                <input type="text" id="msg-input" placeholder="Type a message..." autocomplete="off">
+                <button id="send-btn">Send</button>
+            </footer>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
